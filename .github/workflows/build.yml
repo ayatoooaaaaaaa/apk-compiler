@@ -1,0 +1,33 @@
+name: Build APK Automatically
+
+on:
+  repository_dispatch:
+    types: [build-apk]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build Debug APK
+        run: |
+          echo "Building APK for ${{ github.event.client_payload.app_name }} - ${{ github.event.client_payload.web_url }}"
+          # ここで将来的にAndroidプロジェクトのビルドを行います
+          mkdir -p output
+          echo "Dummy APK file for ${{ github.event.client_payload.app_name }}" > output/app-debug.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.client_payload.app_name }}-APK
+          path: output/app-debug.apk
+
